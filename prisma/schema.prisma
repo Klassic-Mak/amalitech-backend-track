@@ -1,0 +1,26 @@
+datasource db {
+  provider = "postgresql"
+}
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+}
+
+
+model User {
+  id          Int     @id @unique @default(autoincrement())
+  firstName   String
+  email       String  @unique
+  age         Int
+  bio         String?
+  phoneNumber Int
+}
+
+model Product {
+  id          Int     @id @unique @default(autoincrement())
+  name        String
+  description String?
+  price       Float   @default(0)
+  image       String
+  comment   String?
+}
